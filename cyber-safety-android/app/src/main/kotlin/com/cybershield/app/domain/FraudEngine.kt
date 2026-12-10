@@ -1,7 +1,7 @@
 package com.cybershield.app.domain
 
 import java.net.URI
-
+// FraudEngine checks links and messages for common scam warning signs.
 enum class RiskLevel(val label: String) {
   LOW("Low"),
   MEDIUM("Medium"),
@@ -584,3 +584,4 @@ object FraudEngine {
     PlaybookStep(5, "Reset Passwords & Enable 2FA from a Clean Device", "Change email, banking, and UPI PINs from another trusted device and remove unknown WhatsApp Linked Devices."),
   )
 }
+
