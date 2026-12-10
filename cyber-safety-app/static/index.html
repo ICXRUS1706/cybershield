@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield — Digital Fraud Awareness &amp; Cyber Safety</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" role="button" tabindex="0" data-nav="overview">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">CyberShield</span>
+          <span class="brand-sub">Fraud Defense &amp; Cyber Safety</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button class="nav-tab active" data-tab="overview">Overview</button>
+        <button class="nav-tab" data-tab="analyzer">Scam Analyzer</button>
+        <button class="nav-tab" data-tab="quiz">Spot-the-Scam</button>
+        <button class="nav-tab" data-tab="encyclopedia">Threat Guide</button>
+        <button class="nav-tab" data-tab="hygiene">Hygiene &amp; SOS</button>
+      </nav>
+
+      <button class="sos-btn" id="sosQuickBtn" title="Emergency Fraud Recovery Playbook">
+        SOS · Helpline 1930
+      </button>
+    </header>
+
+    <main class="main-content">
+      <!-- OVERVIEW TAB -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="hero-grid">
+          <div class="card hero-card">
+            <div class="pill">Live Protection Readiness</div>
+            <h1>Verify before you trust, click, or pay.</h1>
+            <p class="muted">
+              Check suspicious SMS, WhatsApp messages, and URLs in seconds, practice spotting
+              real-world scams, and keep an emergency action plan ready.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-nav="analyzer">Analyze Suspicious Message</button>
+              <button class="btn btn-secondary" data-nav="quiz">Start Scam Simulator</button>
+            </div>
+          </div>
+
+          <div class="card readiness-card">
+            <div class="readiness-header">
+              <span class="card-label">Your Cyber Readiness</span>
+              <span class="badge" id="readinessBadge">Getting Started</span>
+            </div>
+            <div class="gauge-wrap">
+              <svg class="radial-gauge" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="50" />
+                <circle class="gauge-fg" id="readinessRing" cx="60" cy="60" r="50" />
+              </svg>
+              <div class="gauge-center">
+                <span class="gauge-value" id="readinessScore">0%</span>
+                <span class="gauge-caption">Readiness</span>
+              </div>
+            </div>
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="statHygiene">0/6</span>
+                <span class="mini-stat-lbl">Hygiene Checks</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="statQuiz">0%</span>
+                <span class="mini-stat-lbl">Best Quiz</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="statScans">0</span>
+                <span class="mini-stat-lbl">Scans Run</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>Golden Rules of Digital Safety</h2>
+          <span class="muted">Three habits that stop 90% of financial cybercrime</span>
+        </div>
+        <div class="rules-grid">
+          <article class="card rule-card">
+            <div class="rule-num">01</div>
+            <h3>No PIN Needed to Receive Money</h3>
+            <p class="muted">
+              Entering a UPI PIN or scanning a QR code always <strong>debits</strong> money.
+              Never approve a collect request to claim a refund, prize, or OLX payment.
+            </p>
+          </article>
+          <article class="card rule-card">
+            <div class="rule-num">02</div>
+            <h3>"Digital Arrest" Is Always Fake</h3>
+            <p class="muted">
+              Police, CBI, customs, and RBI never interrogate citizens over Skype/WhatsApp video
+              or ask you to transfer money to "verify" bank accounts.
+            </p>
+          </article>
+          <article class="card rule-card">
+            <div class="rule-num">03</div>
+            <h3>Zero APKs &amp; Screen Sharing</h3>
+            <p class="muted">
+              Never install <code>.apk</code> files sent on WhatsApp (fake wedding cards or bank updates)
+              or share AnyDesk/TeamViewer codes with "customer support".
+            </p>
+          </article>
+        </div>
+
+        <div class="card recent-scans-card">
+          <div class="section-header compact">
+            <h3>Recent Message &amp; Link Checks</h3>
+            <button class="btn-link" data-nav="analyzer">Run new check →</button>
+          </div>
+          <div id="recentScansList" class="recent-scans-list">
+            <p class="muted">No scans recorded yet. Try testing a sample in the Scam Analyzer.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALYZER TAB -->
+      <section class="tab-panel" id="tab-analyzer">
+        <div class="panel-intro">
+          <h2>Suspicious Message &amp; URL Analyzer</h2>
+          <p class="muted">
+            Paste any SMS, WhatsApp text, email, or link below. CyberShield checks for phishing
+            domains, UPI traps, urgency tactics, remote-access apps, and impersonation signals locally.
+          </p>
+        </div>
+
+        <div class="analyzer-layout">
+          <div class="card analyzer-input-card">
+            <label for="analyzerInput" class="input-label">Message or Link to Inspect</label>
+            <textarea
+              id="analyzerInput"
+              rows="6"
+              placeholder="Paste suspicious SMS, WhatsApp message, or URL here..."
+            ></textarea>
+
+            <div class="sample-bar">
+              <span class="sample-label">Try sample:</span>
+              <button class="chip" data-sample="kyc">Fake KYC SMS</button>
+              <button class="chip" data-sample="upi">UPI QR Refund</button>
+              <button class="chip" data-sample="arrest">Digital Arrest Call</button>
+              <button class="chip" data-sample="safe">Legitimate Alert</button>
+            </div>
+
+            <div class="analyzer-actions">
+              <button class="btn btn-primary" id="analyzeBtn">Analyze Risk</button>
+              <button class="btn btn-ghost" id="clearAnalyzerBtn">Clear</button>
+            </div>
+            <p class="error-banner hidden" id="analyzerError"></p>
+          </div>
+
+          <div class="card analyzer-result-card" id="analyzerResultCard">
+            <div class="result-placeholder" id="analyzerPlaceholder">
+              <div class="placeholder-icon">🛡️</div>
+              <h3>Ready to Inspect</h3>
+              <p class="muted">
+                Select one of the sample messages or paste your own text to see a detailed risk
+                breakdown and recommended actions.
+              </p>
+            </div>
+
+            <div class="result-body hidden" id="analyzerResultBody">
+              <div class="risk-header">
+                <div>
+                  <span class="card-label">Risk Assessment</span>
+                  <div class="risk-badge-row">
+                    <span class="risk-level-badge" id="riskLevelBadge">Low</span>
+                    <span class="risk-score-text" id="riskScoreText">0 / 100</span>
+                  </div>
+                </div>
+                <div class="risk-bar-wrap">
+                  <div class="risk-bar-track">
+                    <div class="risk-bar-fill" id="riskBarFill"></div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="verdict-text" id="riskVerdict"></p>
+
+              <div class="result-section" id="urlsDetectedWrap">
+                <h4>Detected URLs</h4>
+                <ul class="url-list" id="urlsDetectedList"></ul>
+              </div>
+
+              <div class="result-section">
+                <h4>Red Flags &amp; Signals</h4>
+                <div id="findingsList" class="findings-list"></div>
+              </div>
+
+              <div class="result-section">
+                <h4>Recommended Next Steps</h4>
+                <ul class="recs-list" id="recommendationsList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZ TAB -->
+      <section class="tab-panel" id="tab-quiz">
+        <div class="panel-intro">
+          <h2>Spot-the-Scam Interactive Simulator</h2>
+          <p class="muted">
+            Inspect realistic messages and calls. Choose the safest response to sharpen your instincts.
+          </p>
+        </div>
+
+        <div class="card quiz-card" id="quizContainer">
+          <div class="quiz-progress-row">
+            <span id="quizCounter" class="pill">Scenario 1 of 6</span>
+            <span id="quizScoreLive" class="muted">Score: 0</span>
+          </div>
+
+          <div class="message-mockup">
+            <div class="mockup-meta">
+              <span class="channel-badge" id="quizChannel">SMS</span>
+              <span class="sender-id" id="quizSender">Sender</span>
+            </div>
+            <p class="mockup-body" id="quizMessage"></p>
+          </div>
+
+          <div class="quiz-options" id="quizOptions"></div>
+
+          <div class="quiz-feedback hidden" id="quizFeedback">
+            <div class="feedback-title" id="quizFeedbackTitle"></div>
+            <p id="quizFeedbackExplanation"></p>
+            <div class="redflag-tags" id="quizRedFlags"></div>
+            <button class="btn btn-primary" id="quizNextBtn">Next Scenario →</button>
+          </div>
+        </div>
+
+        <div class="card quiz-summary hidden" id="quizSummary">
+          <div class="summary-badge" id="quizSummaryBadge">Completed!</div>
+          <h3 id="quizSummaryHeading">You scored 0 / 0</h3>
+          <p class="muted" id="quizSummaryNote"></p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="quizRestartBtn">Play Again</button>
+            <button class="btn btn-secondary" data-nav="hygiene">Review Cyber Hygiene</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- THREAT ENCYCLOPEDIA TAB -->
+      <section class="tab-panel" id="tab-encyclopedia">
+        <div class="panel-intro">
+          <h2>Digital Fraud Encyclopedia</h2>
+          <p class="muted">
+            Learn how modern cyber scams operate, spot early warning signs, and lock down your accounts.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <input
+            type="search"
+            id="scamSearchInput"
+            class="search-input"
+            placeholder="Search threats (e.g., UPI, APK, KYC, arrest, voice)..."
+          />
+          <div class="category-pills" id="scamCategories"></div>
+        </div>
+
+        <div class="scams-grid" id="scamsGrid"></div>
+      </section>
+
+      <!-- HYGIENE & EMERGENCY SOS TAB -->
+      <section class="tab-panel" id="tab-hygiene">
+        <div class="hygiene-sos-grid">
+          <div class="card">
+            <div class="section-header compact">
+              <div>
+                <h2>Cyber Hygiene Checklist</h2>
+                <p class="muted">Check off each safeguard you have actively enabled.</p>
+              </div>
+              <span class="pill" id="checklistCounter">0 / 6 done</span>
+            </div>
+            <div id="checklistItems" class="checklist-items"></div>
+          </div>
+
+          <div class="card sos-card">
+            <div class="sos-header">
+              <span class="sos-tag">EMERGENCY GOLDEN HOUR</span>
+              <h2>Think You Got Scammed? Act Within 60 Minutes</h2>
+              <p class="muted">
+                Rapid reporting helps banks place a freeze/lien on fraudulent destination accounts
+                before funds are siphoned off.
+              </p>
+            </div>
+
+            <div class="helplines-grid" id="helplinesGrid"></div>
+
+            <h3>5-Step Immediate Recovery Playbook</h3>
+            <ol class="playbook-list" id="playbookList"></ol>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
